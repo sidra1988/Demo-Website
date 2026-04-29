@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "InterviewSession": {
+      "title": "Interview Session",
+      "description": "A single mock interview session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "overallScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["in-progress", "completed"] }
+      },
+      "required": ["userId", "role", "createdAt", "status"]
+    },
+    "Response": {
+      "title": "Interview Response",
+      "description": "A single question and the user's answer with evaluation",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "userId": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "feedback": { "type": "string" },
+        "technicalScore": { "type": "number" },
+        "communicationScore": { "type": "number" },
+        "confidenceScore": { "type": "number" },
+        "idealAnswer": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "userId", "question", "answer", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    },
+    "sessions": {
+      "schema": "InterviewSession",
+      "description": "Collection of interview sessions"
+    },
+    "sessions/{sessionId}/responses": {
+      "schema": "Response",
+      "description": "Sub-collection of responses for a session"
+    }
+  }
+}
